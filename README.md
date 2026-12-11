@@ -16,6 +16,17 @@
 
 ---
 
+## 方法论文档
+
+这几篇是把上面那些坑讲透的长文。都是方法论，不含任何荐股或收益承诺：
+
+| 文档 | 讲什么 |
+|---|---|
+| [docs/lookahead-bias.md](docs/lookahead-bias.md) | 未来函数的四个变体，以及怎么在自己代码里逐条查出来 |
+| [docs/price-adjustment.md](docs/price-adjustment.md) | 前复权 / 后复权 / 不复权到底该用哪个，为什么回测要存「原始价 + 每日因子」 |
+| [docs/factor-validity.md](docs/factor-validity.md) | 因子有效性检验的九条淘汰线：IC/IR、分层单调性、中性化、共线性、换手成本、分段时间一致性 |
+
+---
 ## 报价
 
 | 档位 | 内容 | 价格 | 交付时间 |
