@@ -1,0 +1,54 @@
+name: 提交回测代码诊断
+description: 贴回测脚本或出票记录，先免费看一遍有几个问题、分别什么级别
+title: "[诊断] "
+labels: ["audit-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        不用整理格式。列名乱、日期写法不统一、Excel 吃掉前导零、有重复行，都不影响。
+        如果涉及你自己的策略细节不想公开，只贴有问题的那几段就行。
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 要诊断什么
+      options:
+        - 回测代码（逐行标注问题）
+        - 出票记录（原始口径 vs 真实口径）
+        - 因子打分数据（十分位价差与稳定性）
+        - 数据管道搭建
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: 代码或数据样例
+      description: 直接贴。代码贴前 100 行也够初步判断。
+      render: python
+      placeholder: |
+        把回测脚本贴在这里，或者贴出票记录的前 20 行（日期 + 代码就行）
+    validations:
+      required: true
+
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 你觉得哪里不对（选填）
+      description: 比如「回测年化 80% 但实盘亏」「换个时间段就崩了」
+      placeholder: 没有也可以留空，我自己看。
+
+  - type: input
+    id: period
+    attributes:
+      label: 回测时间段（选填）
+      placeholder: 例如 2023-01 至 2025-12
+
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: 确认
+      options:
+        - label: 我理解这是代码与数据的统计检验，不是投资建议，也不构成任何买卖推荐
+          required: true
