@@ -25,6 +25,7 @@
 | [docs/lookahead-bias.md](docs/lookahead-bias.md) | 未来函数的四个变体，以及怎么在自己代码里逐条查出来 |
 | [docs/price-adjustment.md](docs/price-adjustment.md) | 前复权 / 后复权 / 不复权到底该用哪个，为什么回测要存「原始价 + 每日因子」 |
 | [docs/factor-validity.md](docs/factor-validity.md) | 因子有效性检验的九条淘汰线：IC/IR、分层单调性、中性化、共线性、换手成本、分段时间一致性 |
+| [docs/fifteen-defects.md](docs/fifteen-defects.md) | **十五种不会报错的代码缺陷** —— 真实案例（63 行脚本、9 处缺陷、+32.39% → −7.02%）+ 为什么这些缺陷能长期存活 + 怎么防 |
 
 ---
 ## 报价
