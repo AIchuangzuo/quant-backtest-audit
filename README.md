@@ -1,5 +1,16 @@
 # 回测审计 · 量化回测自查
 
+**English:** A checklist of **15 silent code defects** that make a **backtest** look
+profitable and still lose money in live trading — **lookahead bias**, survivorship bias,
+fill assumptions, compounding errors, out-of-sample leakage. Each item has a symptom, a way
+to check it, and a fix. Two **Python** self-test scripts included (`tools/growth_check.py`,
+`tools/lead_magnets.py`) — run them to reproduce every number quoted here.
+
+**Not a backtesting engine, not a portfolio risk library, not investment advice.**
+Methodology and statistical validation only.
+
+---
+
 > 检查回测里有没有自欺的地方。只做统计检验和方法论审计，不推荐股票、不预测涨跌。
 
 **先看清单：[15 个最常见的回测自欺 → CHECKLIST.md](CHECKLIST.md)** —— 每条都有症状、查法、改法，不用付费也能自查。
