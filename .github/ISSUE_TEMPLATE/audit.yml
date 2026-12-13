@@ -1,1 +1,115 @@
-__AUDIT_MARKER__
+name: 提交回测问题（不用贴代码）
+description: 只填四个数字，先说清楚「看起来赚、实际不赚」到什么程度。不用公开任何策略细节。
+title: "[诊断] "
+labels: ["audit-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 先看清楚：这个表单**不需要你贴任何代码**
+
+        你只需要填四个数字和一个症状。这些都是「公开了也无所谓」的信息 ——
+        没人能从「回测年化 80%、实盘 -5%、样本 3000 笔」反推出你的策略。
+
+        我看完这几个数字，会先判断像不像真问题：
+        - 像 → 我在这个 issue 里回你一个私密通道，那时你再给代码
+        - 不像 → 我直接说为什么不像，你就省了这笔钱
+
+        **不要在公开 issue 里贴策略代码。** 下面有一个选填的代码框，
+        但请只在「这段代码本身没有信息量」时才用（比如一段纯数据处理）。
+
+  - type: input
+    id: bt_return
+    attributes:
+      label: 回测年化收益率（%）
+      description: 你回测里最好的那个版本的年化，填数字就行
+      placeholder: 例如 82
+    validations:
+      required: true
+
+  - type: input
+    id: live_return
+    attributes:
+      label: 实盘或者模拟盘的实际年化（%）
+      description: 如果还没实盘，填模拟盘；都没有就填「未知」
+      placeholder: 例如 -5 或者 未知
+    validations:
+      required: true
+
+  - type: input
+    id: trades
+    attributes:
+      label: 样本交易笔数
+      description: 回测一共多少笔。这个数字决定结论可信度
+      placeholder: 例如 3000
+    validations:
+      required: true
+
+  - type: input
+    id: period
+    attributes:
+      label: 回测时间段
+      description: 起止年月
+      placeholder: 例如 2023-01 至 2025-12
+    validations:
+      required: true
+
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: 最像哪种情况
+      description: 选一个最接近的，选不准就选最后一项
+      options:
+        - 回测很赚，实盘一上手就亏
+        - 换个时间段就崩了（前段有效后段无效）
+        - 收益全靠少数几笔，去掉就没了
+        - 改了参数结果变化巨大
+        - 胜率很高但总收益不高（或者反过来）
+        - 说不清，就是觉得哪里不对
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tier
+    attributes:
+      label: 你想做哪一档
+      description: 不确定就选「A0 先看一眼」—— 我会按你填的数字判断该走哪档，不用你猜
+      options:
+        - A0 代码诊断（¥99，逐行标注问题）
+        - A 口径审计（¥299，出票记录原始 vs 真实口径）
+        - B 因子稳健性（¥599，三年逐年十分位价差）
+        - C 数据管道（¥800–1500，全市场日线落地成可跑回测）
+        - 不确定，先按 A0 看一眼再说
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 还想补充什么（选填）
+      description: 任何你觉得有用的信息。也可以留空。
+      placeholder: |
+        例如：「用的是一个日频量价因子，持仓 5 天」
+        注意：这段是公开的，别写具体因子公式和参数。
+      render: text
+
+  - type: textarea
+    id: code_optional
+    attributes:
+      label: 代码（选填，请先确认没有信息量）
+      description: |
+        只有在「这段代码公开了也无所谓」时才贴。
+        比如一段单纯的数据读取、或者一段你自己写的工具函数。
+        核心策略逻辑请留到私密通道再给。
+      render: python
+      placeholder: 没有就留空。留空完全不影响初步判断。
+
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: 确认
+      options:
+        - label: 我理解这是代码与数据的统计检验，不是投资建议，也不构成任何买卖推荐
+          required: true
+        - label: 我知道这个 issue 是公开的，所以上面没有填任何策略细节
+          required: true
